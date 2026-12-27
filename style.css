@@ -21,18 +21,18 @@ h1, h2, h3, p {
 
 #mordomo {
   position: relative;
-  z-index: 0;
   transition: color 3s, text-shadow 3s;
 }
 
 #mordomo i {
   position: absolute;
-  top: 80%;
-  width: 5px;
+  top: 100%;
+  z-index: -1;
+  width: 4px;
   height: 0;
   background: #6a0000;
   border-radius: 0 0 4px 4px;
-  opacity: 0.85;
+  opacity: 0.7;
 }
 
 #mordomo i:nth-child(1) { left: 15%; --h: 80px; }
