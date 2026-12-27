@@ -62,11 +62,14 @@ h1, h2, h3, p {
   z-index: 10;
   opacity: 0;
   background:
-    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.85) 100%),
-    radial-gradient(ellipse at center, rgba(220,220,220,0) 55%, rgba(220,220,220,0.35) 100%);
-  animation: nevoa 60s linear forwards;
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%),
+    radial-gradient(ellipse at center, rgba(220,220,220,0) 65%, rgba(220,220,220,0.18) 100%);
+  animation: nevoa 90s ease-in forwards;
 }
 
 @keyframes nevoa {
-  to { opacity: 1; }
+  0%   { opacity: 0; }
+  30%  { opacity: 0.1; }
+  60%  { opacity: 0.35; }
+  100% { opacity: 0.8; }
 }
