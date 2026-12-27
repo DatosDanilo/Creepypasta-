@@ -4,10 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jornal da Vila</title>
+  <style>
+    body { background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0; }
+    footer { font-size:12px; opacity:.5; }
+
+    #borrao, #nevoa {
+      position: fixed; inset: 0; pointer-events: none;
+    }
+    #borrao {
+      backdrop-filter: blur(var(--blur, 0px));
+      -webkit-backdrop-filter: blur(var(--blur, 0px));
+      -webkit-mask-image: radial-gradient(ellipse at center, transparent var(--raio, 100%), black 150%);
+      mask-image: radial-gradient(ellipse at center, transparent var(--raio, 100%), black 150%);
+    }
+    #nevoa {
+      background: radial-gradient(ellipse at center,
+        rgba(255,255,255,0) var(--raio, 100%),
+        rgba(255,255,255,var(--branco, 0)) 150%);
+    }
+  </style>
 </head>
-<body style="background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px;">
+<body>
   <h1>Família desaparece após viagem</h1>
   <p>Uma família de quatro pessoas partiu em viagem e não foi mais vista.</p>
-  <footer style="font-size:12px; opacity:.5;">Obra de ficção.</footer>
+  <footer>Obra de ficção.</footer>
+
+  <div id="borrao"></div>
+  <div id="nevoa"></div>
+
+  <script>
+    var DURACAO = 240;
+    var inicio = Date.now();
+    var raiz = document.documentElement.style;
+
+    setInterval(function () {
+      var p = Math.min((Date.now() - inicio) / 1000 / DURACAO, 1);
+      raiz.setProperty('--raio', (100 - p * 55) + '%');
+      raiz.setProperty('--blur', (p * 2.5) + 'px');
+      raiz.setProperty('--branco', (p * 0.35).toFixed(3));
+    }, 100);
+  </script>
 </body>
 </html>
