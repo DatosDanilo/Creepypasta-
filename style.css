@@ -1,0 +1,29 @@
+html { background:#0b0b0b; }
+body { position:relative; background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0 auto; max-width:640px; line-height:1.7; font-size:18px; }
+h1 { line-height:1.2; }
+p { margin:0 0 28px; }
+.data { font-size:13px; opacity:.5; }
+footer { font-size:12px; opacity:.5; margin-top:60px; padding-bottom:120px; }
+
+#borrao, #nevoa { position:fixed; inset:0; pointer-events:none; z-index:10; }
+#borrao {
+  backdrop-filter: blur(var(--blur, 0px));
+  -webkit-backdrop-filter: blur(var(--blur, 0px));
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent var(--raio, 100%), black 150%);
+  mask-image: radial-gradient(ellipse at center, transparent var(--raio, 100%), black 150%);
+}
+#nevoa {
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0) var(--raio, 100%), rgba(255,255,255,var(--branco, 0)) 150%);
+}
+
+.sangue {
+  position:absolute; width:7px; height:0;
+  background:linear-gradient(to bottom,#5a0000,#8a0303 40%,#6b0000);
+  border-radius:4px; box-shadow:0 0 6px rgba(120,0,0,.7);
+  pointer-events:none; z-index:5; opacity:.92;
+}
+.sangue::after {
+  content:""; position:absolute; left:-3px; bottom:-9px; width:13px; height:17px;
+  background:#7a0000; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow:0 0 6px rgba(120,0,0,.8);
+}
