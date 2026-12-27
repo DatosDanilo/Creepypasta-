@@ -1,29 +1,72 @@
-html { background:#0b0b0b; }
-body { position:relative; background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0 auto; max-width:640px; line-height:1.7; font-size:18px; }
-h1 { line-height:1.2; }
-p { margin:0 0 28px; }
-.data { font-size:13px; opacity:.5; }
-footer { font-size:12px; opacity:.5; margin-top:60px; padding-bottom:120px; }
-
-#borrao, #nevoa { position:fixed; inset:0; pointer-events:none; z-index:10; }
-#borrao {
-  backdrop-filter: blur(var(--blur, 0px));
-  -webkit-backdrop-filter: blur(var(--blur, 0px));
-  -webkit-mask-image: radial-gradient(ellipse at center, transparent var(--raio, 100%), black 150%);
-  mask-image: radial-gradient(ellipse at center, transparent var(--raio, 100%), black 150%);
+html, body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #d8d8d8;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
 }
+
+body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, p {
+  position: relative;
+  z-index: 1;
+}
+
+#mordomo {
+  position: relative;
+  z-index: 0;
+  transition: color 3s, text-shadow 3s;
+}
+
+#mordomo i {
+  position: absolute;
+  top: 80%;
+  width: 5px;
+  height: 0;
+  background: #6a0000;
+  border-radius: 0 0 4px 4px;
+  opacity: 0.85;
+}
+
+#mordomo i:nth-child(1) { left: 15%; --h: 80px; }
+#mordomo i:nth-child(2) { left: 50%; --h: 55px; }
+#mordomo i:nth-child(3) { left: 80%; --h: 70px; }
+
+#mordomo.ativo {
+  color: #a00000;
+  text-shadow: 0 0 6px #5a0000;
+}
+
+#mordomo.ativo i {
+  animation: escorre 8s ease-out forwards;
+}
+
+#mordomo.ativo i:nth-child(2) { animation-delay: 1s; }
+#mordomo.ativo i:nth-child(3) { animation-delay: 2s; }
+
+@keyframes escorre {
+  to { height: var(--h); }
+}
+
 #nevoa {
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0) var(--raio, 100%), rgba(255,255,255,var(--branco, 0)) 150%);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.85) 100%),
+    radial-gradient(ellipse at center, rgba(220,220,220,0) 55%, rgba(220,220,220,0.35) 100%);
+  animation: nevoa 60s linear forwards;
 }
 
-.sangue {
-  position:absolute; width:7px; height:0;
-  background:linear-gradient(to bottom,#5a0000,#8a0303 40%,#6b0000);
-  border-radius:4px; box-shadow:0 0 6px rgba(120,0,0,.7);
-  pointer-events:none; z-index:5; opacity:.92;
-}
-.sangue::after {
-  content:""; position:absolute; left:-3px; bottom:-9px; width:13px; height:17px;
-  background:#7a0000; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
-  box-shadow:0 0 6px rgba(120,0,0,.8);
+@keyframes nevoa {
+  to { opacity: 1; }
 }
