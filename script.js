@@ -6,7 +6,7 @@
   document.body.appendChild(borrao);
   document.body.appendChild(nevoa);
 
-  var DURACAO = 240;
+  var DURACAO = 59;
   var inicio = Date.now();
   var raiz = document.documentElement.style;
 
