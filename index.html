@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jornal da Vila</title>
   <style>
-    body { background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0 auto; max-width:640px; line-height:1.7; font-size:18px; }
+    html { background:#0b0b0b; }
+    body { position:relative; background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0 auto; max-width:640px; line-height:1.7; font-size:18px; }
     h1 { line-height:1.2; }
     p { margin:0 0 28px; }
     .data { font-size:13px; opacity:.5; }
-    footer { font-size:12px; opacity:.5; margin-top:60px; padding-bottom:80px; }
+    footer { font-size:12px; opacity:.5; margin-top:60px; padding-bottom:120px; }
 
-    #borrao, #nevoa { position: fixed; inset: 0; pointer-events: none; }
+    #borrao, #nevoa { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
     #borrao {
       backdrop-filter: blur(var(--blur, 0px));
       -webkit-backdrop-filter: blur(var(--blur, 0px));
@@ -23,6 +24,29 @@
         rgba(255,255,255,0) var(--raio, 100%),
         rgba(255,255,255,var(--branco, 0)) 150%);
     }
+
+    .sangue {
+      position: absolute;
+      width: 7px;
+      height: 0;
+      background: linear-gradient(to bottom, #5a0000, #8a0303 40%, #6b0000);
+      border-radius: 4px;
+      box-shadow: 0 0 6px rgba(120,0,0,.7);
+      pointer-events: none;
+      z-index: 5;
+      opacity: .92;
+    }
+    .sangue::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      bottom: -9px;
+      width: 13px;
+      height: 17px;
+      background: #7a0000;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 6px rgba(120,0,0,.8);
+    }
   </style>
 </head>
 <body>
@@ -31,44 +55,46 @@
 
   <p>Uma família de quatro pessoas partiu em viagem e não foi mais vista. Os pais e os dois filhos saíram de casa numa sexta-feira, com destino ao litoral, e deveriam voltar no domingo.</p>
 
+  <p>O pai, motorista de aplicativo, tinha revisado o carro na véspera. A mãe, professora, deixou um bilhete na geladeira dizendo que voltaria com conchas para a vizinha. O filho mais velho tinha dezesseis anos. A caçula, nove.</p>
+
   <p>A última mensagem enviada pela mãe era curta: "Vamos parar num hotel na beira da estrada. Está tarde e as crianças estão cansadas."</p>
 
-  <p>O hotel não aparece em nenhum mapa. A polícia afirma que, pelo endereço indicado, existe apenas um terreno vazio.</p>
+  <p>O hotel não aparece em nenhum mapa. A polícia afirma que, pelo endereço indicado, existe apenas um terreno vazio, cercado por mato alto e por um silêncio que os próprios agentes descreveram como "pesado demais".</p>
 
-  <p>Os poucos relatos que restam falam de um mordomo na recepção. Alto, calado, sorridente demais. Ele os recebeu antes mesmo de baterem à porta e já sabia o nome de cada um.</p>
+  <p>Os poucos relatos que restam falam de um <b id="mordomo">mordomo</b> na recepção. Alto, magro, de luvas brancas, sorridente demais. Ele os recebeu antes mesmo de baterem à porta e já sabia o nome de cada um.</p>
 
-  <p>O filho mais velho contou, em um áudio, que o mordomo nunca piscava. Contou também que, de madrugada, ouviu passos do lado de fora do quarto e alguém imitando a voz do pai, chamando por ele.</p>
+  <p>O filho mais velho contou, em um áudio, que o mordomo nunca piscava. Que o sorriso não mudava, nem quando falava. Que, ao entregar as chaves, ele segurou a mão da irmã mais nova por um tempo longo demais e disse: "Que bom, faltava uma criança pequena."</p>
 
-  <p>A voz estava quase certa. Faltava só o jeito de rir.</p>
+  <p>O quarto tinha quatro camas, embora a família tivesse pedido só dois quartos. Os lençóis estavam quentes, como se alguém tivesse acabado de se levantar. Na parede, um espelho coberto por um pano preto.</p>
 
-  <p>Foi quando a família decidiu ir embora no meio da noite, sem pagar, sem fazer barulho. O mordomo estava parado na porta e não tentou impedi-los. Só disse: "Voltem logo."</p>
+  <p>Em outro áudio, a mãe diz baixinho que o corredor cheirava a ferro e a carne esquecida. Que havia manchas escuras no tapete, e que alguém tinha tentado esfregá-las, sem sucesso.</p>
 
-  <p>O carro foi encontrado dias depois, a quilômetros da estrada, com o tanque seco. As portas estavam abertas e a chave, na ignição.</p>
+  <p>De madrugada, o filho ouviu passos do lado de fora da porta. Depois, três batidas leves. Depois, a voz do pai, chamando por ele.</p>
 
-  <p>Os pais não estavam lá. Havia marcas de arrasto na terra até a beira da mata e nenhuma pegada de volta.</p>
+  <p>O pai estava dormindo na cama ao lado.</p>
 
-  <p>Os dois irmãos ainda mandaram uma última mensagem de voz, gravada dentro da floresta. Ela tem quarenta segundos. Durante trinta e cinco, só se ouve a respiração das crianças.</p>
+  <p>A voz insistiu. Chamou pelo apelido de infância, aquele que só a família usava. Dizia que tinha ficado trancado do lado de fora, que estava com frio, que era só abrir a porta. A voz estava quase certa. Faltava o jeito de rir. Quando riu, o som veio torto, como alguém imitando uma risada que ouviu uma vez de longe.</p>
 
-  <p>Nos cinco finais, alguém ao fundo chama o nome deles, na voz da mãe.</p>
+  <p>Foi então que a caçula puxou o irmão pela manga e apontou para o pano preto no espelho. Ele tinha caído. No vidro não havia o quarto, nem eles. Havia uma figura curvada, de braços compridos demais, com o rosto de um homem e a pele esticada sobre ossos que não eram dele.</p>
 
-  <p>A busca foi encerrada oficialmente na semana passada. Moradores da região pedem que ninguém entre na mata à noite.</p>
+  <p>Os moradores da região têm um nome para isso. Dizem que aquilo veste a voz de quem já morreu para atrair quem ainda está vivo.</p>
 
-  <footer>Obra de ficção.</footer>
+  <p>A família decidiu ir embora no meio da noite, sem pagar, sem acender luzes, sem fazer barulho. O mordomo estava parado na porta da recepção, no escuro, de costas. Ele não se virou. Só disse: "Voltem logo."</p>
 
-  <div id="borrao"></div>
-  <div id="nevoa"></div>
+  <p>O carro pegou. Rodaram por quarenta minutos por uma estrada que não reconheciam. Os postes se apagavam um a um à medida que passavam, e o marcador de combustível, que estava cheio, começou a cair sozinho.</p>
 
-  <script>
-    var DURACAO = 300;
-    var inicio = Date.now();
-    var raiz = document.documentElement.style;
+  <p>O carro parou numa curva. Silêncio. Do lado de fora, entre as árvores, algo andava devagar acompanhando o carro, com os pés estalando como galhos secos.</p>
 
-    setInterval(function () {
-      var p = Math.min((Date.now() - inicio) / 1000 / DURACAO, 1);
-      raiz.setProperty('--raio', (100 - p * 55) + '%');
-      raiz.setProperty('--blur', (p * 2.5) + 'px');
-      raiz.setProperty('--branco', (p * 0.35).toFixed(3));
-    }, 100);
-  </script>
-</body>
-</html>
+  <p>O pai desceu para olhar o motor. A mãe desceu para chamá-lo de volta. Os irmãos ouviram a porta se fechar, ouviram os dois passos na terra, ouviram a mãe pronunciar o nome do pai, duas vezes. E depois mais nada.</p>
+
+  <p>Quando o filho abriu a porta, o capô estava levantado. Havia marcas de arrasto na terra até a beira da mata, e nenhuma pegada de volta.</p>
+
+  <p>Eles correram. Foi o que a perícia deduziu: dois pares de tênis, um grande e um pequeno, entrando na floresta lado a lado. As pegadas se aproximam e, a certa altura, o par menor deixa de tocar o chão.</p>
+
+  <p>O carro foi encontrado três dias depois, com o tanque seco e a chave na ignição. Dentro, uma mochila infantil, um celular sem bateria e um desenho a lápis feito no banco de trás: quatro pessoas de mãos dadas e, atrás delas, uma quinta figura muito alta, sem rosto, de luvas brancas.</p>
+
+  <p>Os dois irmãos ainda mandaram uma última mensagem de voz, gravada dentro da floresta. Ela tem quarenta segundos. Durante trinta e cinco, só se ouve a respiração das crianças e o barulho de folhas sendo pisadas.</p>
+
+  <p>Nos cinco segundos finais, alguém ao fundo chama o nome deles, na voz da mãe. Logo em seguida, na voz do pai. Depois, nas duas ao mesmo tempo.</p>
+
+  <p>Peritos que analisaram o áudio afirmam que as du
