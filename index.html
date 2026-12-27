@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jornal da Vila</title>
   <style>
-    body { background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0; }
-    footer { font-size:12px; opacity:.5; }
+    body { background:#0b0b0b; color:#cfcfcf; font-family:Georgia,serif; padding:20px; margin:0 auto; max-width:640px; line-height:1.7; font-size:18px; }
+    h1 { line-height:1.2; }
+    p { margin:0 0 28px; }
+    .data { font-size:13px; opacity:.5; }
+    footer { font-size:12px; opacity:.5; margin-top:60px; padding-bottom:80px; }
 
-    #borrao, #nevoa {
-      position: fixed; inset: 0; pointer-events: none;
-    }
+    #borrao, #nevoa { position: fixed; inset: 0; pointer-events: none; }
     #borrao {
       backdrop-filter: blur(var(--blur, 0px));
       -webkit-backdrop-filter: blur(var(--blur, 0px));
@@ -26,14 +27,39 @@
 </head>
 <body>
   <h1>Família desaparece após viagem</h1>
-  <p>Uma família de quatro pessoas partiu em viagem e não foi mais vista.</p>
+  <p class="data">Jornal da Vila · Cidades</p>
+
+  <p>Uma família de quatro pessoas partiu em viagem e não foi mais vista. Os pais e os dois filhos saíram de casa numa sexta-feira, com destino ao litoral, e deveriam voltar no domingo.</p>
+
+  <p>A última mensagem enviada pela mãe era curta: "Vamos parar num hotel na beira da estrada. Está tarde e as crianças estão cansadas."</p>
+
+  <p>O hotel não aparece em nenhum mapa. A polícia afirma que, pelo endereço indicado, existe apenas um terreno vazio.</p>
+
+  <p>Os poucos relatos que restam falam de um mordomo na recepção. Alto, calado, sorridente demais. Ele os recebeu antes mesmo de baterem à porta e já sabia o nome de cada um.</p>
+
+  <p>O filho mais velho contou, em um áudio, que o mordomo nunca piscava. Contou também que, de madrugada, ouviu passos do lado de fora do quarto e alguém imitando a voz do pai, chamando por ele.</p>
+
+  <p>A voz estava quase certa. Faltava só o jeito de rir.</p>
+
+  <p>Foi quando a família decidiu ir embora no meio da noite, sem pagar, sem fazer barulho. O mordomo estava parado na porta e não tentou impedi-los. Só disse: "Voltem logo."</p>
+
+  <p>O carro foi encontrado dias depois, a quilômetros da estrada, com o tanque seco. As portas estavam abertas e a chave, na ignição.</p>
+
+  <p>Os pais não estavam lá. Havia marcas de arrasto na terra até a beira da mata e nenhuma pegada de volta.</p>
+
+  <p>Os dois irmãos ainda mandaram uma última mensagem de voz, gravada dentro da floresta. Ela tem quarenta segundos. Durante trinta e cinco, só se ouve a respiração das crianças.</p>
+
+  <p>Nos cinco finais, alguém ao fundo chama o nome deles, na voz da mãe.</p>
+
+  <p>A busca foi encerrada oficialmente na semana passada. Moradores da região pedem que ninguém entre na mata à noite.</p>
+
   <footer>Obra de ficção.</footer>
 
   <div id="borrao"></div>
   <div id="nevoa"></div>
 
   <script>
-    var DURACAO = 240;
+    var DURACAO = 300;
     var inicio = Date.now();
     var raiz = document.documentElement.style;
 
